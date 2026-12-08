@@ -22,7 +22,7 @@ def send_sms(request):
                 messages.error(request, str(error))
             else:
                 SMSLog.objects.create(recipient=phone, message=text, status="submitted")
-                messages.success(request, f"Message to {phone} was submitted to the SMS provider.")
+                messages.success(request, f"Message to sent {phone}.")
                 return redirect("send_sms")
     else:
         form = SMSForm()

@@ -2,10 +2,7 @@ from django.db import models
 
 
 class SMSLog(models.Model):
-    """One row per sending attempt. Used by the Message History page."""
-
-    # "submitted" = the provider accepted our request. It does NOT mean delivered.
-    # "failed"    = something went wrong, so the SMS was not submitted.
+   
     STATUS_CHOICES = [
         ("submitted", "Submitted"),
         ("failed", "Failed"),
@@ -18,7 +15,7 @@ class SMSLog(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        ordering = ["-created_at"]  # newest first
+        ordering = ["-created_at"]  
 
     def __str__(self):
         return f"{self.recipient} - {self.status}"
