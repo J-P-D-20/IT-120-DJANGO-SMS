@@ -1,0 +1,42 @@
+{% extends "sms_app/base.html" %}
+
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h1 class="h4 mb-3">Send an SMS</h1>
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+
+      <div class="mb-3">
+        <label class="form-label" for="{{ form.phone_number.id_for_label }}">{{ form.phone_number.label }}</label>
+        {{ form.phone_number }}
+        {% for error in form.phone_number.errors %}
+          <div class="text-danger small">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label" for="{{ form.message.id_for_label }}">{{ form.message.label }}</label>
+        {{ form.message }}
+        {% for error in form.message.errors %}
+          <div class="text-danger small">{{ error }}</div>
+        {% endfor %}
+        {# Additional feature: character counter #}
+        <div class="text-end text-muted small"><span id="count">0</span> / 160 characters</div>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100">Send SMS</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Character counter: updates every time the user types in the message box.
+  const box = document.getElementById("id_message");
+  const count = document.getElementById("count");
+  function updateCount() { count.textContent = box.value.length; }
+  box.addEventListener("input", updateCount);
+  updateCount();
+</script>
+{% endblock %}
