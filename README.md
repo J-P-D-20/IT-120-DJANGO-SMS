@@ -8,11 +8,11 @@ This is a Django web app that sends an SMS. The user types a phone number and a 
 
 ## Group Members
 
-| Member          | Role                              | Files                                     |
-| --------------- | --------------------------------- | ----------------------------------------- |
-| [Member 1 name] | Project setup and views           | settings.py, urls.py, views.py, models.py |
-| [Member 2 name] | Forms and design                  | forms.py, HTML templates                  |
-| [Member 3 name] | SMS integration and documentation | sms_service.py, README, demo video        |
+| Member              | Role                              | Files                                     |
+| ------------------- | --------------------------------- | ----------------------------------------- |
+| Jennie Rose Auditor | Forms and design                  | forms.py, HTML templates                  |
+| Joshua Kyle Cabalan | SMS integration and documentation | sms_service.py, README, demo video        |
+| Jhomary P. Dumanon  | Project setup and views           | settings.py, urls.py, views.py, models.py |
 
 ## Features
 
