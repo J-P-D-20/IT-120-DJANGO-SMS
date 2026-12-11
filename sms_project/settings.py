@@ -28,8 +28,8 @@ load_dotenv(BASE_DIR / ".env")
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "django-insecure-dev-only-change-me")
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True  # fine for a class project; set to False when deploying
+
+DEBUG = True  
 
 ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
 
@@ -128,9 +128,7 @@ STATIC_URL = "static/"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-# ---------------------------------------------------------------------------
-# SMS settings. The secret values come from the .env file (never hardcode them).
-# ---------------------------------------------------------------------------
+# SMS settings
 TEXTBEE_API_KEY = os.getenv("TEXTBEE_API_KEY", "")
 TEXTBEE_DEVICE_ID = os.getenv("TEXTBEE_DEVICE_ID", "")
 SMS_MAX_LENGTH = 160
